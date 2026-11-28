@@ -43,7 +43,7 @@ function Assert-PublicPackage($Zip, $Name) {
     $sensitive = '(?i)[a-z]:[\\/]users[\\/]|[a-z]:[\\/][^\x00\r\n]{1,240}\.pdb\b|gh[pousr]_[a-z0-9]{30,}|github_pat_[a-z0-9_]{30,}|sk-(?:proj-)?[a-z0-9_-]{30,}|AKIA[0-9A-Z]{16}|-----BEGIN (?:[A-Z]+ )?PRIVATE KEY-----|https://(?:discord(?:app)?\.com/api/webhooks/\d+/[\w-]+|hooks\.slack\.com/services/[\w/-]+)'
     foreach ($file in $Zip.Entries) {
         $allowed = $file.FullName -in $metadata -or $file.FullName -ceq "$Name.dll" -or
-            ($Name -eq 'DCRecovery' -and $file.FullName -ceq 'images/icon.png') -or
+            $file.FullName -ceq 'images/icon.png' -or
             ($Name -eq 'HairEffects' -and $file.FullName -cmatch '^[A-Za-z0-9_.-]+\.dll$')
         if (!$allowed) { throw "Unexpected package entry in $Name." }
 
@@ -93,6 +93,12 @@ try {
     $hairFiles = Get-ChildItem -LiteralPath $hairOutput -File |
         Where-Object { $_.Extension -eq '.dll' -or $_.Name -in 'HairEffects.json', 'HairEffects.deps.json' }
     Compress-Archive -LiteralPath $hairFiles.FullName -DestinationPath $hairZip
+    $hairArchive = [IO.Compression.ZipFile]::Open($hairZip, [IO.Compression.ZipArchiveMode]::Update)
+    try {
+        $hairIcon = Join-Path $hairOutput 'images/icon.png'
+        $null = [IO.Compression.ZipFileExtensions]::CreateEntryFromFile($hairArchive, $hairIcon, 'images/icon.png')
+    }
+    finally { $hairArchive.Dispose() }
     $packages = [ordered]@{
         DCRecovery = Join-Path $workspace 'DCRecoveryDev/Build/DCRecovery/DCRecovery/latest.zip'
         HairEffects = $hairZip
@@ -105,7 +111,16 @@ try {
             Assert-PublicPackage $zip $name
             $metadata = $zip.GetEntry("$name.json")
             $assembly = $zip.GetEntry("$name.dll")
-            if (!$metadata -or !$assembly) { throw "Missing plugin manifest or DLL in $path." }
+            $icon = $zip.GetEntry('images/icon.png')
+            if (!$metadata -or !$assembly -or !$icon) { throw "Missing plugin manifest, DLL, or icon in $path." }
+            $publishedIcon = Join-Path $PSScriptRoot "icons/$name.png"
+            $stream = $icon.Open()
+            try {
+                if ((Get-FileHash -InputStream $stream).Hash -cne (Get-FileHash -LiteralPath $publishedIcon).Hash) {
+                    throw "Packaged and repository icons differ for $name."
+                }
+            }
+            finally { $stream.Dispose() }
             $reader = [IO.StreamReader]::new($metadata.Open())
             try { $entry = $reader.ReadToEnd() | ConvertFrom-Json -AsHashtable }
             finally { $reader.Dispose() }
@@ -121,6 +136,7 @@ try {
             }
             $tag = "$name-$($entry.AssemblyVersion)"
             $entry.RepoUrl = $repoUrl
+            $entry.IconUrl = "https://raw.githubusercontent.com/$repo/refs/heads/main/icons/$name.png"
             $entry.DownloadLinkInstall = "$repoUrl/releases/download/$tag/$tag.zip"
             $entry.DownloadLinkUpdate = $entry.DownloadLinkInstall
             $entry.IsHide = $false
