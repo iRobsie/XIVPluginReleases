@@ -38,6 +38,33 @@ function Get-ZipInventory($Path) {
     finally { $zip.Dispose() }
 }
 
+function Assert-PublicPackage($Zip, $Name) {
+    $metadata = @("$Name.json", "$Name.deps.json")
+    $sensitive = '(?i)[a-z]:[\\/]users[\\/]|[a-z]:[\\/][^\x00\r\n]{1,240}\.pdb\b|gh[pousr]_[a-z0-9]{30,}|github_pat_[a-z0-9_]{30,}|sk-(?:proj-)?[a-z0-9_-]{30,}|AKIA[0-9A-Z]{16}|-----BEGIN (?:[A-Z]+ )?PRIVATE KEY-----|https://(?:discord(?:app)?\.com/api/webhooks/\d+/[\w-]+|hooks\.slack\.com/services/[\w/-]+)'
+    foreach ($file in $Zip.Entries) {
+        $allowed = $file.FullName -in $metadata -or $file.FullName -ceq "$Name.dll" -or
+            ($Name -eq 'DCRecovery' -and $file.FullName -ceq 'images/icon.png') -or
+            ($Name -eq 'HairEffects' -and $file.FullName -cmatch '^[A-Za-z0-9_.-]+\.dll$')
+        if (!$allowed) { throw "Unexpected package entry in $Name." }
+
+        $stream = $file.Open()
+        $buffer = [IO.MemoryStream]::new()
+        try {
+            $stream.CopyTo($buffer)
+            $bytes = $buffer.ToArray()
+            if ([Text.Encoding]::Latin1.GetString($bytes) -match $sensitive -or
+                [Text.Encoding]::Unicode.GetString($bytes) -match $sensitive -or
+                ($bytes.Length -gt 1 -and [Text.Encoding]::Unicode.GetString($bytes, 1, $bytes.Length - 1) -match $sensitive)) {
+                throw "Potential private path or credential in $Name package entry $($file.FullName)."
+            }
+        }
+        finally {
+            $stream.Dispose()
+            $buffer.Dispose()
+        }
+    }
+}
+
 if ((Invoke-ReleaseGit remote get-url --push origin) -cne "$repoUrl.git" -or
     (Invoke-ReleaseGit branch --show-current) -cne 'main') {
     throw "Run from the main branch of the $repo distribution checkout."
@@ -75,6 +102,7 @@ try {
         $path = $packages[$name]
         $zip = [IO.Compression.ZipFile]::OpenRead($path)
         try {
+            Assert-PublicPackage $zip $name
             $metadata = $zip.GetEntry("$name.json")
             $assembly = $zip.GetEntry("$name.dll")
             if (!$metadata -or !$assembly) { throw "Missing plugin manifest or DLL in $path." }
