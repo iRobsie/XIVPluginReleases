@@ -6,6 +6,14 @@ Add this URL in Dalamud under Settings → Experimental → Custom Plugin Reposi
 
 ## Publishing an update
 
-1. Upload the compiled ZIP to a GitHub Release tagged with the plugin's internal name and assembly version, such as DCRecovery-1.4.0.14.
-2. Update that plugin's assembly version and both download URLs in epo.json to match the release asset. Use the API level from the ZIP manifest.
-3. Commit the index update and run git push from this checkout.
+Build DCRecovery and Hair Effects using their local Release configurations.
+From this checkout, run the publisher with PowerShell 7:
+
+    pwsh -NoProfile -File ./Publish-Plugins.ps1
+
+The publisher uses the DCRecovery package at DCRecoveryDev/Build/DCRecovery/DCRecovery/latest.zip
+and packages the assemblies and plugin manifests from HairEffects/src/bin/Release.
+Both paths are relative to the directory containing this checkout.
+It uses the iRobsie credential from Git Credential Manager, uploads versioned ZIPs
+to GitHub Releases, and pushes repo.json after GitHub serves both assets.
+Increase the assembly and manifest versions when the package contents change.
