@@ -43,8 +43,7 @@ function Assert-PublicPackage($Zip, $Name) {
     $sensitive = '(?i)[a-z]:[\\/]users[\\/]|[a-z]:[\\/][^\x00\r\n]{1,240}\.pdb\b|gh[pousr]_[a-z0-9]{30,}|github_pat_[a-z0-9_]{30,}|sk-(?:proj-)?[a-z0-9_-]{30,}|AKIA[0-9A-Z]{16}|-----BEGIN (?:[A-Z]+ )?PRIVATE KEY-----|https://(?:discord(?:app)?\.com/api/webhooks/\d+/[\w-]+|hooks\.slack\.com/services/[\w/-]+)'
     foreach ($file in $Zip.Entries) {
         $allowed = $file.FullName -in $metadata -or $file.FullName -ceq "$Name.dll" -or
-            $file.FullName -ceq 'images/icon.png' -or
-            ($Name -eq 'HairEffects' -and $file.FullName -cmatch '^[A-Za-z0-9_.-]+\.dll$')
+            $file.FullName -ceq 'images/icon.png'
         if (!$allowed) { throw "Unexpected package entry in $Name." }
 
         $stream = $file.Open()
@@ -86,22 +85,10 @@ if ((Invoke-GitHub GET 'https://api.github.com/user').login -cne 'iRobsie') {
 }
 
 $temp = New-TemporaryFile
-$hairZip = "$($temp.FullName).zip"
 $remoteZip = "$($temp.FullName).remote.zip"
 try {
-    $hairOutput = Join-Path $workspace 'HairEffects/src/bin/Release'
-    $hairFiles = Get-ChildItem -LiteralPath $hairOutput -File |
-        Where-Object { $_.Extension -eq '.dll' -or $_.Name -in 'HairEffects.json', 'HairEffects.deps.json' }
-    Compress-Archive -LiteralPath $hairFiles.FullName -DestinationPath $hairZip
-    $hairArchive = [IO.Compression.ZipFile]::Open($hairZip, [IO.Compression.ZipArchiveMode]::Update)
-    try {
-        $hairIcon = Join-Path $hairOutput 'images/icon.png'
-        $null = [IO.Compression.ZipFileExtensions]::CreateEntryFromFile($hairArchive, $hairIcon, 'images/icon.png')
-    }
-    finally { $hairArchive.Dispose() }
     $packages = [ordered]@{
         DCRecovery = Join-Path $workspace 'DCRecoveryDev/Build/DCRecovery/DCRecovery/latest.zip'
-        HairEffects = $hairZip
     }
     $current = Get-Content -LiteralPath $indexPath -Raw | ConvertFrom-Json -AsHashtable
     $prepared = foreach ($name in $packages.Keys) {
@@ -172,7 +159,7 @@ try {
             if ($asset.digest -cne $digest) { throw "Upload hash mismatch for $assetName." }
         }
         elseif ($asset.digest -cne $digest) {
-            # ZIP timestamps can change when Hair Effects is repackaged.
+            # ZIP timestamps can change when a build is repackaged.
             $downloadHeaders = $headers.Clone()
             $downloadHeaders.Accept = 'application/octet-stream'
             Invoke-WebRequest -Uri "$api/releases/assets/$($asset.id)" -Headers $downloadHeaders -OutFile $remoteZip -TimeoutSec 60
@@ -201,5 +188,5 @@ try {
     Invoke-ReleaseGit push origin main
 }
 finally {
-    Remove-Item -LiteralPath $temp.FullName, $hairZip, $remoteZip, "$($temp.FullName).dll" -ErrorAction SilentlyContinue
+    Remove-Item -LiteralPath $temp.FullName, $remoteZip, "$($temp.FullName).dll" -ErrorAction SilentlyContinue
 }

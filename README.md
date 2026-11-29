@@ -1,19 +1,13 @@
 # XIVPluginReleases
 
-Add this URL in Dalamud under Settings → Experimental → Custom Plugin Repositories.
+This repository distributes DCRecovery. Add this URL in Dalamud under Settings → Experimental → Custom Plugin Repositories.
 
-    https://raw.githubusercontent.com/iRobsie/XIVPluginReleases/main/repo.json
+    https://raw.githubusercontent.com/iRobsie/XIVPluginReleases/refs/heads/main/repo.json
 
 ## Publishing an update
 
-Build DCRecovery and Hair Effects using their local Release configurations.
-From this checkout, run the publisher with PowerShell 7:
+Build DCRecovery using its local Release configuration, then run the publisher from this checkout:
 
     pwsh -NoProfile -File ./Publish-Plugins.ps1
 
-The publisher uses the DCRecovery package at DCRecoveryDev/Build/DCRecovery/DCRecovery/latest.zip
-and packages the assemblies and plugin manifests from HairEffects/src/bin/Release.
-Both paths are relative to the directory containing this checkout.
-It uses the iRobsie credential from Git Credential Manager, uploads versioned ZIPs
-to GitHub Releases, and pushes repo.json after GitHub serves both assets.
-Increase the assembly and manifest versions when the package contents change.
+The publisher uses DCRecoveryDev/Build/DCRecovery/DCRecovery/latest.zip next to this checkout. It uses the iRobsie credential from Git Credential Manager, uploads a versioned ZIP to GitHub Releases, and pushes repo.json after GitHub serves the asset. Increase the assembly version when package contents change.
