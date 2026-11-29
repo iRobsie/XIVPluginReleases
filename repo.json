@@ -24,22 +24,5 @@
     "DownloadLinkUpdate": "https://github.com/iRobsie/XIVPluginReleases/releases/download/DCRecovery-1.4.0.15/DCRecovery-1.4.0.15.zip",
     "IsHide": false,
     "IsTestingExclusive": false
-  },
-  {
-    "Author": "HairEffects",
-    "Name": "Hair Effects",
-    "InternalName": "HairEffects",
-    "AssemblyVersion": "0.14.0.2",
-    "Description": "Apply crystal sheen, holographic sheen or glow to worn hair, paint strand masks, and save toggleable looks in Penumbra. Open /haireffects. Requires Penumbra.",
-    "Punchline": "Paint and save glow effects for your current hairstyle.",
-    "ApplicableVersion": "any",
-    "DalamudApiLevel": 15,
-    "LoadRequiredState": 0,
-    "RepoUrl": "https://github.com/iRobsie/XIVPluginReleases",
-    "IconUrl": "https://raw.githubusercontent.com/iRobsie/XIVPluginReleases/refs/heads/main/icons/HairEffects.png",
-    "DownloadLinkInstall": "https://github.com/iRobsie/XIVPluginReleases/releases/download/HairEffects-0.14.0.2/HairEffects-0.14.0.2.zip",
-    "DownloadLinkUpdate": "https://github.com/iRobsie/XIVPluginReleases/releases/download/HairEffects-0.14.0.2/HairEffects-0.14.0.2.zip",
-    "IsHide": false,
-    "IsTestingExclusive": false
   }
 ]
