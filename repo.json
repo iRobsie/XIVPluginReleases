@@ -24,5 +24,33 @@
     "DownloadLinkUpdate": "https://github.com/iRobsie/XIVPluginReleases/releases/download/DCRecovery-1.4.0.15/DCRecovery-1.4.0.15.zip",
     "IsHide": false,
     "IsTestingExclusive": false
+  },
+  {
+    "Author": "Kupli (original author), Celbell (iRobsie, fork maintainer)",
+    "Name": "SyncStaller",
+    "InternalName": "SyncStaller",
+    "AssemblyVersion": "0.0.4.2",
+    "Description": "Reverts distant paired characters to their base appearance until they reenter the resume radius or you disable the plugin.",
+    "ApplicableVersion": "any",
+    "Tags": [
+      "vram",
+      "performance",
+      "mare",
+      "lightless",
+      "playersync",
+      "proximity"
+    ],
+    "DalamudApiLevel": 15,
+    "LoadRequiredState": 0,
+    "LoadSync": false,
+    "CanUnloadAsync": false,
+    "LoadPriority": 0,
+    "Punchline": "Revert distant paired characters to vanilla.",
+    "AcceptsFeedback": true,
+    "RepoUrl": "https://github.com/iRobsie/XIVPluginReleases/releases/tag/SyncStaller-0.0.4.2",
+    "DownloadLinkInstall": "https://github.com/iRobsie/XIVPluginReleases/releases/download/SyncStaller-0.0.4.2/SyncStaller-0.0.4.2.zip",
+    "DownloadLinkUpdate": "https://github.com/iRobsie/XIVPluginReleases/releases/download/SyncStaller-0.0.4.2/SyncStaller-0.0.4.2.zip",
+    "IsHide": false,
+    "IsTestingExclusive": false
   }
 ]

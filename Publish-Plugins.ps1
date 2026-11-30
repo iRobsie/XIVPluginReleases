@@ -90,7 +90,7 @@ try {
     $packages = [ordered]@{
         DCRecovery = Join-Path $workspace 'DCRecoveryDev/Build/DCRecovery/DCRecovery/latest.zip'
     }
-    $current = Get-Content -LiteralPath $indexPath -Raw | ConvertFrom-Json -AsHashtable
+    $current = Get-Content -LiteralPath $indexPath -Raw | ConvertFrom-Json -AsHashtable -NoEnumerate
     $prepared = foreach ($name in $packages.Keys) {
         $path = $packages[$name]
         $zip = [IO.Compression.ZipFile]::OpenRead($path)
@@ -176,7 +176,14 @@ try {
         Write-Output "Verified $assetName on GitHub."
     }
 
-    $json = ConvertTo-Json -InputObject @($prepared.Entry) -Depth 10
+    $indexEntries = [ordered]@{}
+    foreach ($entry in $current) {
+        $indexEntries[$entry.InternalName] = $entry
+    }
+    foreach ($package in $prepared) {
+        $indexEntries[$package.Entry.InternalName] = $package.Entry
+    }
+    $json = ConvertTo-Json -InputObject @($indexEntries.Values) -Depth 10
     $oldJson = ConvertTo-Json -InputObject @($current) -Depth 10
     if ($json -cne $oldJson) {
         [IO.File]::WriteAllText($indexPath, $json.Replace("`r`n", "`n") + "`n")
