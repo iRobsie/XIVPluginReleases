@@ -29,7 +29,7 @@
     "Author": "Kupli (original author), Celbell (iRobsie, fork maintainer)",
     "Name": "SyncStaller",
     "InternalName": "SyncStaller",
-    "AssemblyVersion": "0.0.4.3",
+    "AssemblyVersion": "0.0.4.4",
     "Description": "Reverts distant paired characters to their base appearance until they reenter the resume radius or you disable the plugin.",
     "ApplicableVersion": "any",
     "Tags": [
@@ -46,11 +46,11 @@
     "CanUnloadAsync": false,
     "LoadPriority": 0,
     "Punchline": "Revert distant paired characters to vanilla.",
-    "Changelog": "A right click menu for Adding and Removing individuals from the SyncStaller plugin has been added. It's default at the bottom of the right click context menu on users.",
+    "Changelog": "A right click menu for Adding and Removing individuals from the SyncStaller plugin has been added. It's default at the bottom of the right click context menu on users.\n\nHopefully it works now! :)",
     "AcceptsFeedback": true,
-    "RepoUrl": "https://github.com/iRobsie/XIVPluginReleases/releases/tag/SyncStaller-0.0.4.3",
-    "DownloadLinkInstall": "https://github.com/iRobsie/XIVPluginReleases/releases/download/SyncStaller-0.0.4.3/SyncStaller-0.0.4.3.zip",
-    "DownloadLinkUpdate": "https://github.com/iRobsie/XIVPluginReleases/releases/download/SyncStaller-0.0.4.3/SyncStaller-0.0.4.3.zip",
+    "RepoUrl": "https://github.com/iRobsie/XIVPluginReleases/releases/tag/SyncStaller-0.0.4.4",
+    "DownloadLinkInstall": "https://github.com/iRobsie/XIVPluginReleases/releases/download/SyncStaller-0.0.4.4/SyncStaller-0.0.4.4.zip",
+    "DownloadLinkUpdate": "https://github.com/iRobsie/XIVPluginReleases/releases/download/SyncStaller-0.0.4.4/SyncStaller-0.0.4.4.zip",
     "IsHide": false,
     "IsTestingExclusive": false
   }

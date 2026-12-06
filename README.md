@@ -14,4 +14,4 @@ The publisher uses DCRecoveryDev/Build/DCRecovery/DCRecovery/latest.zip next to 
 
 ## SyncStaller
 
-SyncStaller is based on [ProximitySync by Kupli](https://github.com/KupliXIV/ProximitySync) and maintained by Celbell ([iRobsie](https://github.com/iRobsie)). Each release includes an installer ZIP and its corresponding AGPL source, license, and build instructions. [SyncStaller 0.0.4.3](https://github.com/iRobsie/XIVPluginReleases/releases/tag/SyncStaller-0.0.4.3)
+SyncStaller is based on [ProximitySync by Kupli](https://github.com/KupliXIV/ProximitySync) and maintained by Celbell ([iRobsie](https://github.com/iRobsie)). Each release includes an installer ZIP and its corresponding AGPL source, license, and build instructions. [SyncStaller 0.0.4.4](https://github.com/iRobsie/XIVPluginReleases/releases/tag/SyncStaller-0.0.4.4)
