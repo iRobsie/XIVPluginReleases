@@ -53,5 +53,32 @@
     "DownloadLinkUpdate": "https://github.com/iRobsie/XIVPluginReleases/releases/download/SyncStaller-0.0.4.4/SyncStaller-0.0.4.4.zip",
     "IsHide": false,
     "IsTestingExclusive": false
+  },
+  {
+    "Author": "Celbell",
+    "Name": "Celbell QoL's",
+    "InternalName": "CelbellQoL",
+    "AssemblyVersion": "0.7.182.0",
+    "MinimumDalamudVersion": "15.0.4.3",
+    "Description": "Instant Logout / Exit and independently toggled offline conveniences, with searchable settings, local alerts, displays, and map-link controls. Open settings with /cbqol. Native integrations require the supported game build.",
+    "ApplicableVersion": "2026.11.25.0000.0000",
+    "DalamudApiLevel": 15,
+    "LoadRequiredState": 0,
+    "LoadSync": false,
+    "CanUnloadAsync": false,
+    "LoadPriority": 0,
+    "Punchline": "Native logout and independently toggled offline conveniences.",
+    "AcceptsFeedback": false,
+    "Tags": [
+      "qol",
+      "utility",
+      "notifications",
+      "travel"
+    ],
+    "RepoUrl": "https://github.com/iRobsie/XIVPluginReleases/releases/tag/CelbellQoL-0.7.182.0",
+    "DownloadLinkInstall": "https://github.com/iRobsie/XIVPluginReleases/releases/download/CelbellQoL-0.7.182.0/CelbellQoL-0.7.182.0.zip",
+    "DownloadLinkUpdate": "https://github.com/iRobsie/XIVPluginReleases/releases/download/CelbellQoL-0.7.182.0/CelbellQoL-0.7.182.0.zip",
+    "IsHide": false,
+    "IsTestingExclusive": false
   }
 ]
