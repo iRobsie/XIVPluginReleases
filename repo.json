@@ -58,9 +58,9 @@
     "Author": "Celbell",
     "Name": "Celbell QoL's",
     "InternalName": "CelbellQoL",
-    "AssemblyVersion": "0.7.182.0",
+    "AssemblyVersion": "0.7.226.0",
     "MinimumDalamudVersion": "15.0.4.3",
-    "Description": "Instant Logout / Exit and independently toggled offline conveniences, with searchable settings, local alerts, displays, and map-link controls. Open settings with /cbqol. Native integrations require the supported game build.",
+    "Description": "Instant Logout / Exit and independently toggled offline conveniences, with searchable settings, local alerts, displays, and travel tools. Open grouped settings with /qol, or /cbqol if /qol is taken. Native integrations require the supported game build.",
     "ApplicableVersion": "2026.11.25.0000.0000",
     "DalamudApiLevel": 15,
     "LoadRequiredState": 0,
@@ -75,10 +75,11 @@
       "notifications",
       "travel"
     ],
-    "RepoUrl": "https://github.com/iRobsie/XIVPluginReleases/releases/tag/CelbellQoL-0.7.182.0",
-    "DownloadLinkInstall": "https://github.com/iRobsie/XIVPluginReleases/releases/download/CelbellQoL-0.7.182.0/CelbellQoL-0.7.182.0.zip",
-    "DownloadLinkUpdate": "https://github.com/iRobsie/XIVPluginReleases/releases/download/CelbellQoL-0.7.182.0/CelbellQoL-0.7.182.0.zip",
+    "RepoUrl": "https://github.com/iRobsie/XIVPluginReleases/releases/tag/CelbellQoL-0.7.226.0",
+    "DownloadLinkInstall": "https://github.com/iRobsie/XIVPluginReleases/releases/download/CelbellQoL-0.7.226.0/CelbellQoL-0.7.226.0.zip",
+    "DownloadLinkUpdate": "https://github.com/iRobsie/XIVPluginReleases/releases/download/CelbellQoL-0.7.226.0/CelbellQoL-0.7.226.0.zip",
     "IsHide": false,
-    "IsTestingExclusive": false
+    "IsTestingExclusive": false,
+    "Changelog": "Open /qol (or /cbqol if /qol is taken) to browse 100 features. Search Compatibility for possible conflicts with other plugins, or filter Diagnostics to see which features are waiting or need attention.\n\nThis update adds more control over cast bars, player markers and automatic Peloton. It also retires several features, including the Tracking & history dashboard and the loot, dutytime and inspect commands. Existing records and preferences stay saved.\n\nInstant Logout / Exit is on by default."
   }
 ]
