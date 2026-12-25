@@ -3,7 +3,7 @@
     "Author": "Celbell",
     "Name": "DCRecovery",
     "InternalName": "DCRecovery",
-    "AssemblyVersion": "1.4.0.15",
+    "AssemblyVersion": "1.4.0.18",
     "Description": "DCRecovery can log in to a configured character, reconnect after a disconnect, and return to a saved room, position, and pose. Open settings with /dcr.",
     "ApplicableVersion": "any",
     "Tags": [
@@ -17,11 +17,12 @@
     "CanUnloadAsync": false,
     "LoadPriority": 1,
     "Punchline": "Reconnect and return to your saved location.",
+    "Changelog": "Added a collision-checked approach when vnavmesh cannot route the last few steps to a housing entrance. Added configurable timers and an optional single-attempt lobby restart after connectivity recovers. Existing room, furniture and pose recovery remain available.",
     "AcceptsFeedback": false,
     "RepoUrl": "https://github.com/iRobsie/XIVPluginReleases",
     "IconUrl": "https://raw.githubusercontent.com/iRobsie/XIVPluginReleases/refs/heads/main/icons/DCRecovery.png",
-    "DownloadLinkInstall": "https://github.com/iRobsie/XIVPluginReleases/releases/download/DCRecovery-1.4.0.15/DCRecovery-1.4.0.15.zip",
-    "DownloadLinkUpdate": "https://github.com/iRobsie/XIVPluginReleases/releases/download/DCRecovery-1.4.0.15/DCRecovery-1.4.0.15.zip",
+    "DownloadLinkInstall": "https://github.com/iRobsie/XIVPluginReleases/releases/download/DCRecovery-1.4.0.18/DCRecovery-1.4.0.18.zip",
+    "DownloadLinkUpdate": "https://github.com/iRobsie/XIVPluginReleases/releases/download/DCRecovery-1.4.0.18/DCRecovery-1.4.0.18.zip",
     "IsHide": false,
     "IsTestingExclusive": false
   },
